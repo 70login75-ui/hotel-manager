@@ -1,0 +1,32 @@
+{
+  "name": "호텔매니저",
+  "short_name": "호텔매니저",
+  "description": "호텔매니저 — 객실·예약 스케줄, 직원 근무표, 비품 재고, 시설수리·인수인계, 하루 매출·정산과 영수증 사진 자동기록",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#334155",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
