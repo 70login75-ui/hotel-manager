@@ -1,4 +1,4 @@
-const CACHE = "hotelmanager-v0.1";
+const CACHE = "hotelmanager-v0.2";
 const SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,9 @@ const SHELL = [
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
+  "./vendor/firebase/firebase-app-compat.js",
+  "./vendor/firebase/firebase-auth-compat.js",
+  "./vendor/firebase/firebase-database-compat.js",
   "./vendor/tesseract/tesseract.min.js",
   "./vendor/tesseract/worker.min.js",
   "./vendor/tesseract/tesseract-core-simd-lstm.wasm.js",

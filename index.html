@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#334155">
-<meta name="description" content="호텔매니저 — 객실·예약 스케줄, 직원 근무표, 비품 재고, 시설수리·인수인계, 하루 매출·정산과 영수증 사진 자동기록 v0.1 시안">
-<title>호텔매니저 · v0.1</title>
+<meta name="description" content="호텔매니저 — 객실·예약 스케줄, 직원 근무표, 비품 재고, 시설수리·인수인계, 하루 매출·정산, 영수증 사진 자동기록(사진은 저장하지 않음), 실시간 클라우드 동기화 v0.2">
+<title>호텔매니저 · v0.2</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <style>
-/* ========== 호텔매니저 v0.1 — Flat Design / Industrial slate + stock green ========== */
+/* ========== 호텔매니저 v0.2 — Flat Design / Industrial slate + stock green ========== */
 :root{
   --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F2F3F4;
   --border:#E6E8EA; --border-strong:#CBD5E1;
@@ -56,6 +56,18 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar-spacer{flex:1}
 .topbar-date{display:none;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.sync-btn{
+  display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 10px;border-radius:10px;
+  border:1px solid var(--border-strong);background:#fff;color:var(--primary);
+  font-size:12px;font-weight:800;white-space:nowrap;flex:none;transition:background .15s,border-color .15s,color .15s;
+}
+.sync-btn .sync-ico{font-size:13px;line-height:1}
+.sync-btn .sync-long{display:none}
+.sync-btn:hover{background:var(--surface-2)}
+.sync-btn.is-local{color:var(--muted)}
+.sync-btn.is-busy{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
+.sync-btn.is-ok{background:var(--accent-soft);border-color:#A7F3D0;color:var(--accent-ink)}
+.sync-btn.is-ok:hover{background:#D1FAE5}
 .admin-btn{
   display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:10px;
   border:1px solid var(--border-strong);background:#fff;color:var(--primary);
@@ -117,6 +129,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .admin-btn{padding:0 13px;font-size:13px}
   .admin-btn .ab-long{display:inline}
   .admin-btn .ab-short{display:none}
+  .sync-btn{padding:0 12px;font-size:13px}
+  .sync-btn .sync-long{display:inline}
   .view{padding:22px 28px 44px}
   .tabbar{display:none}
   body{padding-bottom:0}
@@ -613,7 +627,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .settle-sub .netv{color:var(--accent)}
 .settle-sub .netv.neg{color:var(--danger)}
 .settle-detail{font-size:11px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.settle-thumb{width:34px;height:34px;border-radius:7px;object-fit:cover;border:1px solid var(--border);flex:none}
 .settle-acts{display:flex;flex:none}
 .settle-acts .iconbtn{width:32px;height:32px}
 .settle-mini-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -628,14 +641,15 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .exp-row .iconbtn{width:36px;height:36px}
 .settle-live{background:var(--surface-2);border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.6}
 .settle-live b{color:var(--fg)}
-.settle-receipts{display:flex;flex-wrap:wrap;gap:5px}
-.settle-receipts img{width:50px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 
 /* ---------- 사진 OCR ---------- */
 .ocr-pick-row{display:flex;gap:8px;flex-wrap:wrap}
 .ocr-pick-btn{position:relative;flex:1;height:54px;min-width:130px;cursor:pointer;overflow:hidden}
 .ocr-pick-btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:0;cursor:pointer}
 .ocr-notes{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+.ocr-privacy{display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:12px;font-weight:700;line-height:1.5}
+.ocr-privacy .ic,.ocr-deleted .ic{width:15px;height:15px;margin-top:1px;flex:none}
+.ocr-deleted{display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:12px;font-weight:700;line-height:1.5}
 .ocr-preview{display:flex;justify-content:center;margin-bottom:10px}
 .ocr-preview img,#ocrThumb{max-width:100%;max-height:170px;border-radius:10px;border:1px solid var(--border);object-fit:contain;background:#fff}
 .ocr-prog-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 6px}
@@ -654,6 +668,34 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .ocr-text{margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
 .ocr-text summary{font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
 .ocr-text pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;font-size:11.5px;color:var(--muted);max-height:160px;overflow:auto;font-family:inherit}
+
+/* ---------- 실시간 동기화 ---------- */
+#syncOverlay{z-index:125}
+.sync-card{border:1px solid var(--border);border-radius:12px;padding:11px 12px;background:var(--surface-2);margin-bottom:12px}
+.sync-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.sync-card-h b{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.sync-badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.sync-badge.is-local{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+.sync-badge.is-busy{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+.sync-badge.is-ok{background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
+.sync-badge .dot{width:7px;height:7px;border-radius:99px;background:currentColor}
+.sync-status-box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:var(--surface-2);margin-bottom:10px}
+.sync-status-box .sb-t{font-size:13px;font-weight:800}
+.sync-status-box .sb-s{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;word-break:break-all}
+.sync-info{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.sync-info b{color:var(--fg)}
+.sync-sec{margin-top:12px}
+.sync-conflict{border:1px solid #FDE68A;background:#FFFBEB;border-radius:12px;padding:11px 12px;margin-bottom:10px}
+.sync-conflict h4{margin:0 0 4px;font-size:13.5px;font-weight:800;color:#92400E}
+.sync-conflict p{margin:0;font-size:12px;line-height:1.55;color:#78350F}
+.sync-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.sync-cmp > div{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+.sync-cmp b{display:block;font-size:12px;font-weight:800;color:var(--fg)}
+.sync-cmp span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.sync-choice{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.sync-choice .btn{width:100%;height:auto;min-height:40px;padding:8px 12px;white-space:normal;text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.35}
+.sync-choice .btn small{font-size:11px;font-weight:700;opacity:.8}
+.sync-form{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 
 /* ---------- Toast ---------- */
 .toast{
@@ -680,7 +722,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <aside class="sidebar" aria-label="주 메뉴">
     <div class="brand"><img src="icon.svg" class="brand-mark" alt=""><span class="brand-name">호텔매니저</span></div>
     <nav class="side-nav" id="sideNav"></nav>
-    <div class="side-foot"><b>호텔매니저 v0.1</b><br>데이터는 이 기기 브라우저에만 저장됩니다.<br>공용 관리자 비밀번호로 설정·백업을 관리합니다.</div>
+    <div class="side-foot"><b>호텔매니저 v0.2</b><br>기본은 이 기기 브라우저에 저장되고, 실시간 동기화에 로그인하면 Firebase로 폰·PC가 동기화됩니다.<br>영수증·정산표 사진은 저장하지 않고 인식 직후 삭제합니다.</div>
   </aside>
 
   <div class="main">
@@ -688,6 +730,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <div class="brand mobile-brand"><img src="icon.svg" class="brand-mark" alt=""><span class="brand-name">호텔매니저</span></div>
       <div class="topbar-date" id="topbarDate"></div>
       <div class="topbar-spacer"></div>
+      <button type="button" class="sync-btn is-local" id="syncBtn" aria-haspopup="dialog" title="실시간 동기화 설정"></button>
       <button type="button" class="admin-btn" id="adminBtn" aria-haspopup="dialog"></button>
     </header>
     <main class="view" id="view" tabindex="-1"></main>
@@ -874,6 +917,20 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </div>
 </div>
 
+<!-- ===== 실시간 동기화 ===== -->
+<div class="overlay" id="syncOverlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="syncTitle">☁️ 실시간 동기화</h3>
+      <button type="button" class="iconbtn" data-close="syncOverlay" aria-label="닫기" data-ic="x"></button>
+    </div>
+    <div class="sheet-body" id="syncBody"></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" data-close="syncOverlay">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 하루 매출·정산 입력 ===== -->
 <div class="overlay" id="settleOverlay" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settleTitle">
@@ -895,7 +952,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
             <div id="settleExpList"></div>
           </div>
           <div class="field"><label for="settleMemo">메모</label><textarea id="settleMemo" maxlength="200" placeholder="특이사항 · 단체 · 행사"></textarea></div>
-          <div id="settleReceipts"></div>
           <div class="settle-live" id="settleLive"></div>
         </div>
         <p class="form-err" id="settleErr" role="alert" hidden></p>
@@ -922,6 +978,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
           <label class="btn btn-ghost ocr-pick-btn"><span data-ic="image"></span> 이미지 선택<input type="file" id="ocrGallery" accept="image/*" aria-label="이미지 파일 선택"></label>
         </div>
         <p class="ocr-notes">영수증 · 정산표 · 거래내역서 사진을 찍거나 올리면 <b>이 기기에서 무료 OCR(한국어+영어)</b>이 날짜 · 금액 · 결제수단 · 상호를 읽어 폼에 자동으로 채워 줍니다. 글자 인식을 쓸 수 없으면 파일명·기본값으로 채우니 금액만 확인해 주세요.</p>
+        <p class="ocr-privacy"><span data-ic="check"></span><span><b>인식 후 사진은 저장되지 않고 바로 삭제됩니다.</b> 사진 파일 · 썸네일은 이 기기(localStorage)에도, 클라우드에도 저장하지 않습니다. 날짜 · 금액 같은 인식된 값만 정산에 남습니다.</span></p>
       </div>
       <div id="ocrProgress" hidden>
         <div class="ocr-preview"><img id="ocrThumb" alt="올린 사진 미리보기"></div>
@@ -951,16 +1008,19 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/firebase/firebase-app-compat.js"></script>
+<script src="vendor/firebase/firebase-auth-compat.js"></script>
+<script src="vendor/firebase/firebase-database-compat.js"></script>
 <script>
 'use strict';
 (function(){
 'use strict';
 
 /* ============================================================
-   호텔매니저 v0.1 — 상수 · 도우미 · 샘플데이터 · 공통 UI
+   호텔매니저 v0.2 — 상수 · 도우미 · 샘플데이터 · 공통 UI
    ============================================================ */
 var LS_KEY = 'hotelops_v1';
-var APP_VERSION = '0.1';
+var APP_VERSION = '0.2';
 var ADMIN_SESSION_KEY = 'hotelops_admin_v1';
 var ADMIN_GUARD_KEY = 'hotelops_admin_guard_v1';
 var ADMIN_MAX_FAIL = 5, ADMIN_LOCK_MS = 60000;
@@ -968,6 +1028,27 @@ var ADMIN_MAX_FAIL = 5, ADMIN_LOCK_MS = 60000;
 var ADMIN_SALT = 'd54e42652771113e1327e1691e556f4c';
 var ADMIN_PBKDF2 = 'b1c314b921d709409ef86a0cd5ebe3d661b55f48674bd322be66b1495f2fb993';
 var ADMIN_LEGACY_SHA = '2605c56a96d607bb9085bba5f8950d2cab0a650d21d2c78b1cd89507fc57184c';
+
+/* ============================================================
+   실시간 동기화 설정 — Firebase 프로젝트 tonghap-calc (Spark 무료)
+   - 웹 apiKey는 공개 클라이언트 설정값(비밀번호 아님). 관리자 비밀번호는 코드·문서에 저장하지 않는다.
+   - Realtime Database 규칙: /hotelmanager 는 auth.uid === FB_ADMIN_UID 만 읽기·쓰기
+   ============================================================ */
+var FB_CONFIG = {
+  apiKey: 'AIzaSyDLVIaCoVXMJY8EoWcm-uqLKwo-81ySbRI',
+  authDomain: 'tonghap-calc.firebaseapp.com',
+  databaseURL: 'https://tonghap-calc-default-rtdb.firebaseio.com',
+  projectId: 'tonghap-calc',
+  storageBucket: 'tonghap-calc.firebasestorage.app',
+  messagingSenderId: '733372275148',
+  appId: '1:733372275148:web:b5fe5ba69dade844aa6569'
+};
+var FB_ADMIN_UID = 'AQqKAh0Zy5eBjpdOcQ3ksHNalAs2';
+var FB_DEFAULT_EMAIL = '70login75@gmail.com';
+var SYNC_PATH = '/hotelmanager/v1/state';
+var SYNC_SCHEMA = 1;
+var LS_DEVICE_KEY = 'hotelops_device_v1';
+var LS_SYNC_META_KEY = 'hotelops_sync_meta_v1';
 
 var STATUS = {
   vacant:   { label:'공실',     cls:'st-vacant' },
@@ -1102,7 +1183,7 @@ function isValidData(d){
 function normalize(d){
   d.version = 1;
   d.hotelName = (typeof d.hotelName === 'string' && d.hotelName.trim()) ? d.hotelName.trim() : '호텔매니저';
-  ['rooms','reservations','staff','shifts','inventory','repairs','handovers','settlements','receipts'].forEach(function(k){
+  ['rooms','reservations','staff','shifts','inventory','repairs','handovers','settlements'].forEach(function(k){
     if(!Array.isArray(d[k])) d[k] = [];
   });
   d.rooms.forEach(function(r){
@@ -1129,6 +1210,8 @@ function normalize(d){
     if(!r.id) r.id = uid('p');
     if(['접수','진행중','완료'].indexOf(r.status) < 0) r.status = '접수';
     if(['높음','보통','낮음'].indexOf(r.priority) < 0) r.priority = '보통';
+    /* Firebase는 null 값을 저장하지 않아 돌아올 때 키가 빠진다 — doneAt: null 을 항상 맞춰 두 값이 같아지게 한다 */
+    if(r.doneAt === undefined) r.doneAt = null;
   });
   d.handovers.forEach(function(h){
     if(!h.id) h.id = uid('h');
@@ -1146,27 +1229,56 @@ function normalize(d){
     });
     s.memo = s.memo || '';
   });
-  d.receipts.forEach(function(r){ if(!r.id) r.id = uid('rc'); });
+  /* v0.2: 영수증·정산표 사진은 저장하지 않는다 — 예전 버전에 남은 receipts(썸네일 Base64)·이미지 필드를 모두 제거 */
+  delete d.receipts;
+  stripImageFields(d);
   return d;
 }
-function saveData(){
+/* 저장 구조에서 이미지 필드(사진 Base64·썸네일)를 완전히 제거한다 */
+var IMAGE_FIELD_NAMES = { receiptImage:1, photoData:1, photo:1, image:1, imageData:1, thumb:1, thumbnail:1, receiptThumb:1, attachImage:1, photoThumb:1, dataUrl:1, dataURL:1, fileData:1, base64:1 };
+function stripImageFields(o){
+  var dirty = false;
+  if(Array.isArray(o)){
+    o.forEach(function(v){ if(v && typeof v === 'object') dirty = stripImageFields(v) || dirty; });
+    return dirty;
+  }
+  if(!o || typeof o !== 'object') return false;
+  Object.keys(o).forEach(function(k){
+    if(IMAGE_FIELD_NAMES[k]){ delete o[k]; dirty = true; return; }
+    var v = o[k];
+    if(v && typeof v === 'object'){ dirty = stripImageFields(v) || dirty; }
+    else if(typeof v === 'string' && v.slice(0, 11) === 'data:image/'){ delete o[k]; dirty = true; }
+  });
+  return dirty;
+}
+function saveData(opts){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(state.data));
   }catch(e){
     toast('저장 공간에 저장하지 못했습니다: ' + (e && e.message ? e.message : e), true);
   }
+  if(!(opts && opts.noSync)) scheduleSyncPush();
+}
+function saveLocalOnly(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state.data)); }catch(e){}
 }
 function loadData(){
   try{
     var raw = localStorage.getItem(LS_KEY);
     if(raw){
       var d = JSON.parse(raw);
-      if(isValidData(d)) return normalize(d);
+      if(isValidData(d)){
+        var hadLegacyPhoto = ('receipts' in d) || raw.indexOf('data:image/') >= 0 || raw.indexOf('"thumb"') >= 0 || raw.indexOf('"photoData"') >= 0 || raw.indexOf('"receiptImage"') >= 0;
+        var nd = normalize(d);
+        /* 예전 버전에 저장된 사진·썸네일을 localStorage에서도 즉시 지운다 */
+        if(hadLegacyPhoto){ try{ localStorage.setItem(LS_KEY, JSON.stringify(nd)); }catch(e){} }
+        return nd;
+      }
     }
   }catch(e){ /* 손상된 저장값은 아래에서 샘플로 되돌린다 */ }
   var s = seedData();
   state.data = s;
-  saveData();
+  saveData({ noSync: true });
   return s;
 }
 function seedData(){
@@ -1298,8 +1410,7 @@ function seedData(){
     inventory: inventory,
     repairs: repairs,
     handovers: handovers,
-    settlements: settlements,
-    receipts: []
+    settlements: settlements
   };
 }
 
@@ -1378,6 +1489,8 @@ function closeOverlay(id){
   el.classList.remove('open');
   el.setAttribute('aria-hidden', 'true');
   if(!document.querySelector('.overlay.open')) document.body.classList.remove('no-scroll');
+  /* OCR 창을 닫으면 인식 중이던 사진·글자·상태를 메모리에서 바로 해제한다 */
+  if(id === 'ocrOverlay'){ try{ resetOcr(); }catch(e){} }
 }
 function cancelConfirm(){
   closeOverlay('confirmOverlay');
@@ -1468,6 +1581,7 @@ function updateChrome(){
       '<span class="ab-long">' + (state.admin ? '관리자 모드 ON' : '관리자 모드') + '</span>';
     ab.setAttribute('aria-label', state.admin ? '관리자 모드 켜짐 — 관리자 설정 열기' : '관리자 모드 열기');
   }
+  updateSyncBadges();
 }
 function adminBarHtml(){
   return '<div class="admin-bar">' + ic('shield') +
@@ -2336,14 +2450,15 @@ function adminHotelHtml(){
   var d = state.data;
   var kb = 1;
   try{ var raw = localStorage.getItem(LS_KEY) || ''; kb = Math.max(1, Math.round(new Blob([raw]).size / 1024)); }catch(e){}
-  return '<div class="field"><label for="hotelNameInput">호텔(사업장) 이름</label><input id="hotelNameInput" value="' + escAttr(d.hotelName || '호텔매니저') + '" maxlength="30"></div>' +
+  return adminSyncHtml() +
+    '<div class="field"><label for="hotelNameInput">호텔(사업장) 이름</label><input id="hotelNameInput" value="' + escAttr(d.hotelName || '호텔매니저') + '" maxlength="30"></div>' +
     '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-accent" data-action="save-hotel-name">이름 저장</button></div>' +
     '<p class="hint" style="margin-top:8px">상단과 브라우저 탭 제목에 표시되는 이름입니다.</p>' +
-    '<div class="stat-line">데이터 저장 위치: 이 기기 브라우저 localStorage · 사용량 약 ' + kb + ' KB · 앱 버전 v' + APP_VERSION + ' (v0.1 시안)</div>';
+    '<div class="stat-line">데이터 저장 위치: ' + (SYNC.user ? 'Firebase 클라우드 + 이 기기 localStorage' : '이 기기 브라우저 localStorage만') + ' · 사용량 약 ' + kb + ' KB · 앱 버전 v' + APP_VERSION + ' · 영수증·정산표 사진은 저장하지 않음</div>';
 }
 function adminBackupHtml(){
   return '<div class="backup-block"><h4>JSON 전체 백업</h4>' +
-      '<p>모든 데이터(객실·예약·직원·근무표·재고·수리·인수인계)를 JSON 파일로 내보내거나 불러옵니다.</p>' +
+      '<p>모든 데이터(객실·예약·직원·근무표·재고·수리·인수인계·매출·정산)를 JSON 파일로 내보내거나 불러옵니다. 사진은 저장하지 않으므로 백업에도 포함되지 않습니다.</p>' +
       '<div class="btn-row">' +
         '<button type="button" class="btn btn-accent" data-action="btn-export">' + ic('download') + ' JSON 내보내기</button>' +
         '<label class="btn btn-ghost file-btn">' + ic('upload') + ' JSON 불러오기<input type="file" id="importFile" accept="application/json,.json" aria-label="JSON 백업 파일 불러오기"></label>' +
@@ -2351,7 +2466,7 @@ function adminBackupHtml(){
       '<p class="form-err" id="importErr" role="alert" hidden></p>' +
     '</div>' +
     '<div class="backup-block danger"><h4>초기화</h4>' +
-      '<p>샘플 초기화는 현재 데이터를 지우고 오늘 날짜 기준 샘플 데이터로 되돌립니다. 전체 비우기는 호실·예약·직원·근무표·재고·수리·인수인계를 모두 삭제합니다.</p>' +
+      '<p>샘플 초기화는 현재 데이터를 지우고 오늘 날짜 기준 샘플 데이터로 되돌립니다. 전체 비우기는 호실·예약·직원·근무표·재고·수리·인수인계·정산을 모두 삭제합니다.</p>' +
       '<div class="btn-row">' +
         '<button type="button" class="btn btn-ghost" data-action="btn-sample-reset">' + ic('refresh') + ' 샘플 초기화</button>' +
         '<button type="button" class="btn btn-danger-outline" data-action="btn-clear-all">' + ic('trash') + ' 전체 비우기</button>' +
@@ -2479,6 +2594,8 @@ function onAdminBodyClick(e){
   else if(a === 'btn-export') exportJSON();
   else if(a === 'btn-sample-reset') resetSample();
   else if(a === 'btn-clear-all') clearAll();
+  else if(a === 'sync-open') openSyncModal();
+  else if(a === 'sync-logout') doSyncLogout();
 }
 function onAdminBodyChange(e){
   var t = e.target;
@@ -2570,7 +2687,6 @@ function renderSettlement(){
   var rows = list.map(function(s){
     var tt = settleTotals(s);
     var dt = fromISO(s.date);
-    var recs = (d.receipts || []).filter(function(r){ return r.date === s.date; });
     var payTxt = REV_KEYS.filter(function(k){ return tt.byKey[k.key] > 0; }).map(function(k){
       return k.label.replace('OTA ', '') + ' ' + Math.round(tt.byKey[k.key] / (tt.rev || 1) * 100) + '%';
     }).join(' · ');
@@ -2583,7 +2699,6 @@ function renderSettlement(){
           '<span class="settle-sub">지출 <b>' + fmtWon(tt.exp) + '</b> · 순매출 <b class="netv' + (tt.net < 0 ? ' neg' : '') + '">' + fmtWon(tt.net) + '</b></span></div>' +
         '<div class="settle-detail">' + esc(detail) + '</div>' +
       '</button>' +
-      (recs.length ? '<img class="settle-thumb" src="' + escAttr(recs[0].thumb || '') + '" alt="첨부 사진" title="' + escAttr('첨부 사진 ' + recs.length + '장') + '">' : '') +
       '<div class="settle-acts">' +
         '<button type="button" class="iconbtn" data-action="settle-edit" data-id="' + escAttr(s.id) + '" aria-label="정산 수정" title="수정">' + ic('edit') + '</button>' +
         '<button type="button" class="iconbtn danger" data-action="settle-del" data-id="' + escAttr(s.id) + '" aria-label="정산 삭제" title="삭제">' + ic('trash') + '</button>' +
@@ -2599,7 +2714,7 @@ function renderSettlement(){
     (list.length ? rows : '<div class="empty"><b>' + esc(monthLabel(ym)) + '에 정산 기록이 없습니다</b>+ 정산 입력 또는 사진으로 자동기록으로 첫 정산을 남겨 보세요.</div>') +
   '</section>';
 
-  return '<div class="page-head"><div><h1 class="page-title">매출·정산</h1><p class="page-sub">하루 매출(현금·카드·계좌이체·OTA)과 지출을 입력하면 총매출·지출·순매출을 자동 계산합니다.</p></div>' +
+  return '<div class="page-head"><div><h1 class="page-title">매출·정산</h1><p class="page-sub">하루 매출(현금·카드·계좌이체·OTA)과 지출을 입력하면 총매출·지출·순매출을 자동 계산합니다. 사진으로 자동기록한 영수증·정산표 사진은 저장하지 않고 인식 직후 삭제됩니다.</p></div>' +
       '<div class="page-actions">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-action="ocr-open">' + ic('camera') + ' 사진으로 자동기록</button>' +
         '<button type="button" class="btn btn-accent btn-sm" data-action="settle-add">' + ic('plus') + ' 정산 입력</button>' +
@@ -2620,8 +2735,6 @@ function loadSettleForm(s){
   $('#settleRevGrid').innerHTML = REV_KEYS.map(function(k){ return settleMoneyField(k, Number(s[k.key]) || 0); }).join('');
   $('#settleExpList').innerHTML = (s.expenses && s.expenses.length) ? s.expenses.map(settleExpRow).join('') : '';
   $('#settleMemo').value = s.memo || '';
-  var recs = (state.data.receipts || []).filter(function(r){ return r.date === s.date; });
-  $('#settleReceipts').innerHTML = recs.length ? '<div class="section-label">첨부된 사진</div><div class="settle-receipts">' + recs.map(function(r){ return '<img src="' + escAttr(r.thumb || '') + '" alt="영수증 사진" title="' + escAttr(r.fileName || '사진') + '">'; }).join('') + '</div>' : '';
   hideFormErr('#settleErr');
   recalcSettleDraft();
 }
@@ -2632,7 +2745,6 @@ function clearSettleForm(date){
   $('#settleRevGrid').innerHTML = REV_KEYS.map(function(k){ return settleMoneyField(k, ''); }).join('');
   $('#settleExpList').innerHTML = '';
   $('#settleMemo').value = '';
-  $('#settleReceipts').innerHTML = '';
   hideFormErr('#settleErr');
   recalcSettleDraft();
 }
@@ -2774,19 +2886,23 @@ function exportSalesJson(){
 /* ============================================================
    사진 OCR 자동 인식 · 기록 (로컬 Tesseract.js · 실패 시 파일명 폴백)
    ============================================================ */
-var ocr = { runId: 0, fileName: '', thumb: '', text: '', parsed: null, kind: 'revenue', engine: 'tesseract', lastRes: null };
+/* 사진은 저장하지 않는다 — ocr 상태에는 인식한 글자·값만 잠시 두고,data URL·썸네일 필드는 두지 않는다 */
+var ocr = { runId: 0, fileName: '', text: '', parsed: null, kind: 'revenue', engine: 'tesseract', lastRes: null };
 var tessLoading = null;
 
 function openOcr(){ resetOcr(); openOverlay('ocrOverlay'); }
+function releaseOcrImage(){
+  var th = $('#ocrThumb'); if(th) th.removeAttribute('src');
+}
 function resetOcr(){
   ocr.runId++;
-  ocr.fileName = ''; ocr.thumb = ''; ocr.text = ''; ocr.parsed = null; ocr.lastRes = null; ocr.kind = 'revenue'; ocr.engine = 'tesseract';
-  var pick = $('#ocrPick'), prog = $('#ocrProgress'), res = $('#ocrResult'), foot = $('#ocrFoot'), th = $('#ocrThumb');
+  ocr.fileName = ''; ocr.text = ''; ocr.parsed = null; ocr.lastRes = null; ocr.kind = 'revenue'; ocr.engine = 'tesseract';
+  var pick = $('#ocrPick'), prog = $('#ocrProgress'), res = $('#ocrResult'), foot = $('#ocrFoot');
   if(pick) pick.hidden = false;
   if(prog) prog.hidden = true;
   if(res){ res.hidden = true; res.innerHTML = ''; }
   if(foot) foot.hidden = true;
-  if(th) th.removeAttribute('src');
+  releaseOcrImage();
   var c = $('#ocrCamera'), g = $('#ocrGallery');
   if(c) try{ c.value = ''; }catch(e){}
   if(g) try{ g.value = ''; }catch(e){}
@@ -2806,16 +2922,19 @@ function prepareImage(file){
     var fr = new FileReader();
     fr.onerror = function(){ reject(new Error('파일을 읽지 못했습니다.')); };
     fr.onload = function(){
+      var src = String(fr.result || '');
+      try{ fr = null; }catch(e){}
       var img = new Image();
       img.onerror = function(){ reject(new Error('이미지를 열지 못했습니다.')); };
       img.onload = function(){
         try{
+          /* OCR용 작업본 1개만 만든다. 썸네일도 따로 보관하지 않는다. */
           var work = compressImage(img, 1400, 0.86);
-          var thumb = compressImage(img, 260, 0.62);
-          resolve({ work: work, thumb: thumb });
+          try{ img.onload = null; }catch(e){}
+          resolve({ work: work });
         }catch(err){ reject(err); }
       };
-      img.src = String(fr.result);
+      img.src = src;
     };
     fr.readAsDataURL(file);
   });
@@ -2910,25 +3029,30 @@ function handleOcrFile(file){
   }
   var runId = ++ocr.runId;
   ocr.fileName = file.name || 'photo.jpg';
-  ocr.thumb = ''; ocr.text = ''; ocr.parsed = null; ocr.lastRes = null;
+  ocr.text = ''; ocr.parsed = null; ocr.lastRes = null;
   $('#ocrPick').hidden = true;
   $('#ocrResult').hidden = true;
   $('#ocrFoot').hidden = true;
   $('#ocrProgress').hidden = false;
-  $('#ocrThumb').removeAttribute('src');
+  releaseOcrImage();
   setOcrProgress('이미지를 준비하는 중…', 3);
   prepareImage(file).then(function(imgs){
     if(runId !== ocr.runId) return null;
-    ocr.thumb = imgs.thumb;
     $('#ocrThumb').src = imgs.work;
     setOcrProgress('글자 인식 준비 중…', 6);
-    return runOcr(imgs.work).then(function(r){
+    var workUrl = imgs.work;
+    imgs = null;
+    return runOcr(workUrl).then(function(r){
+      workUrl = '';
       return { engine: 'tesseract', text: (r && r.text) || '' };
     }, function(err){
+      workUrl = '';
       return { engine: 'fallback', text: '', reason: (err && err.message) || 'ocr' };
     });
   }).then(function(res){
     if(!res || runId !== ocr.runId) return;
+    /* 인식이 끝나면 사진(원본·작업본 data URL)을 화면과 메모리에서 즉시 삭제한다 */
+    releaseOcrImage();
     ocr.engine = res.engine;
     ocr.text = res.text || '';
     ocr.parsed = parseReceipt(ocr.text, ocr.fileName);
@@ -2938,6 +3062,7 @@ function handleOcrFile(file){
     renderOcrResult(res);
   }).catch(function(err){
     if(runId !== ocr.runId) return;
+    releaseOcrImage();
     $('#ocrProgress').hidden = true;
     $('#ocrPick').hidden = false;
     toast('이미지를 열지 못했습니다: ' + ((err && err.message) || '형식 오류'), true);
@@ -3131,8 +3256,9 @@ function renderOcrResult(res){
       '<div class="field"><label for="ocrMemo">메모</label><input id="ocrMemo" maxlength="80" placeholder="예: 생수·어메니티 발주"></div>' +
     '</div>';
   }
-  var textBlock = (ocr.text && ocr.text.trim()) ? '<details class="ocr-text"><summary>인식된 글자 보기</summary><pre>' + esc(ocr.text.trim().slice(0, 1200)) + '</pre></details>' : '';  var meta = '<div class="ocr-meta-line"><span>' + esc(ocr.fileName || '사진') + '</span><span>' + (res.engine === 'tesseract' ? '무료 OCR · 이 기기에서 처리' : '파일명 기반 인식') + '</span></div>';
-  $('#ocrResult').innerHTML = '<div class="ocr-preview"><img src="' + escAttr(ocr.thumb) + '" alt="인식한 사진 썸네일"></div>' + engineNote + meta + kindTabs + parsedNote + form + textBlock;
+  var textBlock = (ocr.text && ocr.text.trim()) ? '<details class="ocr-text"><summary>인식된 글자 보기</summary><pre>' + esc(ocr.text.trim().slice(0, 1200)) + '</pre></details>' : '';  var meta = '<div class="ocr-meta-line"><span>' + (res.engine === 'tesseract' ? '무료 OCR · 이 기기에서 처리' : '파일명 기반 인식') + '</span><span>사진 저장 안 함</span></div>';
+  var deletedNote = '<div class="ocr-deleted">' + ic('check') + '<span><b>인식이 끝나 사진은 저장되지 않고 바로 삭제되었습니다.</b> 사진 파일·썸네일은 이 기기(localStorage)에도, 클라우드에도 남지 않습니다.</span></div>';
+  $('#ocrResult').innerHTML = deletedNote + engineNote + meta + kindTabs + parsedNote + form + textBlock;
   $('#ocrResult').hidden = false;
   $('#ocrFoot').hidden = false;
   updateOcrSaveLabel();
@@ -3146,10 +3272,6 @@ function switchOcrKind(kind){
   if(mEl) ocr.parsed.merchant = mEl.value;
   ocr.kind = kind;
   renderOcrResult(ocr.lastRes || { engine: ocr.engine });
-}
-function recordReceipt(date, kind, amount, method, merchant, thumb){
-  state.data.receipts.unshift({ id: uid('rc'), fileName: ocr.fileName || 'photo.jpg', createdAt: new Date().toISOString(), date: date, kind: kind, amount: amount, method: method || '', merchant: merchant || '', thumb: thumb || '', engine: ocr.engine });
-  if(state.data.receipts.length > 20) state.data.receipts.length = 20;
 }
 function finishOcrSave(date, kind, label){
   saveData();
@@ -3188,7 +3310,6 @@ function saveOcr(){
     label = cat + ' 지출 ' + fmtWon(amount) + '원' + label;
   }
   settle.updatedAt = new Date().toISOString();
-  recordReceipt(date, ocr.kind, amount, ocr.kind === 'revenue' ? (($('#ocrMethod') || {}).value || '') : (($('#ocrCat') || {}).value || ''), merchant, ocr.thumb);
   finishOcrSave(date, ocr.kind, label);
 }
 function applyOcrAllMethods(){
@@ -3204,8 +3325,439 @@ function applyOcrAllMethods(){
   });
   if(!total){ toast('결제수단별 금액이 없습니다.', true); return; }
   settle.updatedAt = new Date().toISOString();
-  recordReceipt(date, 'revenue', total, 'multi', (($('#ocrMerchant') || {}).value || '').trim(), ocr.thumb);
   finishOcrSave(date, 'revenue', parts.join(' · '));
+}
+
+/* ============================================================
+   실시간 동기화 — Firebase Auth(이메일/비밀번호) + Realtime Database
+   - 경로: /hotelmanager/v1/state  (보안 규칙: 관리자 UID만 읽기·쓰기)
+   - 로그인 전·오프라인: 기존처럼 이 기기 localStorage에만 저장
+   - 로그인 후: onValue 실시간 구독 + 로컬 수정은 디바운스 후 클라우드 저장
+   ============================================================ */
+var syncAuth = null, syncDb = null, syncRef = null, syncConnRef = null;
+var SYNC = {
+  ready: false, user: null, status: 'local', socket: false,
+  subscribed: false, awaitInitial: false, hold: false, pendingCloud: null,
+  dirty: false, pushing: false, pushTimer: null, retryTimer: null,
+  lastSyncAt: '', lastError: '', loggingIn: false, loginError: '', uiPhase: '', pendingRemote: null
+};
+
+function getDeviceId(){
+  try{
+    var v = localStorage.getItem(LS_DEVICE_KEY);
+    if(v) return v;
+    v = 'dev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem(LS_DEVICE_KEY, v);
+    return v;
+  }catch(e){ return 'dev-unknown'; }
+}
+function syncStatusLabel(){ return SYNC.status === 'ok' ? '연결됨' : (SYNC.status === 'busy' ? '동기화 중' : '로컬'); }
+function syncStatusCls(){ return SYNC.status === 'ok' ? 'is-ok' : (SYNC.status === 'busy' ? 'is-busy' : 'is-local'); }
+function syncBadgeHtml(){
+  return '<span class="sync-badge ' + syncStatusCls() + '"><i class="dot"></i>' + syncStatusLabel() + '</span>';
+}
+function adminSyncHtml(){
+  var desc = SYNC.user
+    ? esc(SYNC.user.email) + ' 계정으로 로그인됨' + (SYNC.lastSyncAt ? ' · 마지막 동기화 ' + esc(fmtDT(SYNC.lastSyncAt)) : ' · 동기화 준비 중')
+    : '로그인하면 폰·PC의 호텔매니저 데이터가 Firebase로 실시간 동기화됩니다. 사진은 저장·동기화하지 않습니다.';
+  return '<div class="sync-card" id="adminSyncBox">' +
+    '<div class="sync-card-h"><b>☁️ 실시간 동기화</b>' + syncBadgeHtml() + '</div>' +
+    '<p class="hint" style="margin-top:5px">' + desc + '</p>' +
+    '<div class="btn-row" style="margin-top:8px">' +
+      '<button type="button" class="btn btn-accent btn-sm" data-action="sync-open">' + (SYNC.user ? '동기화 설정' : '☁️ 로그인하고 동기화') + '</button>' +
+      (SYNC.user ? '<button type="button" class="btn btn-ghost btn-sm" data-action="sync-logout">로그아웃</button>' : '') +
+    '</div></div>';
+}
+function updateSyncBadges(){
+  var b = $('#syncBtn');
+  if(b){
+    var label = syncStatusLabel();
+    b.className = 'sync-btn ' + syncStatusCls();
+    b.innerHTML = '<span class="sync-ico" aria-hidden="true">☁️</span><span class="sync-long">실시간 동기화 · </span><span class="sync-state">' + label + '</span>';
+    b.setAttribute('aria-label', '실시간 동기화 상태: ' + label + ' — 눌러서 설정');
+  }
+  var box = $('#adminSyncBox');
+  if(box){ var tmp = document.createElement('div'); tmp.innerHTML = adminSyncHtml(); box.parentNode.replaceChild(tmp.firstChild, box); }
+  var ov = $('#syncOverlay');
+  if(ov && ov.classList.contains('open')) renderSyncModal(false);
+}
+function updateSyncUI(forceModal){
+  updateSyncBadges();
+  var ov = $('#syncOverlay');
+  if(forceModal && ov && ov.classList.contains('open')) renderSyncModal(true);
+}
+function refreshSyncStatus(){
+  var st;
+  if(!SYNC.user) st = 'local';
+  else if(SYNC.hold || SYNC.awaitInitial || !SYNC.subscribed || SYNC.pushing || SYNC.dirty || !SYNC.socket) st = 'busy';
+  else st = 'ok';
+  SYNC.status = st;
+}
+
+function deepEqual(a, b){
+  if(a === b) return true;
+  if(typeof a !== typeof b) return false;
+  if(a === null || b === null || typeof a !== 'object') return false;
+  if(Array.isArray(a) !== Array.isArray(b)) return false;
+  if(Array.isArray(a)){
+    if(a.length !== b.length) return false;
+    for(var i = 0; i < a.length; i++) if(!deepEqual(a[i], b[i])) return false;
+    return true;
+  }
+  var ka = Object.keys(a).filter(function(k){ return a[k] !== undefined; });
+  var kb = Object.keys(b).filter(function(k){ return b[k] !== undefined; });
+  if(ka.length !== kb.length) return false;
+  for(var j = 0; j < ka.length; j++){
+    var k = ka[j];
+    if(!Object.prototype.hasOwnProperty.call(b, k)) return false;
+    if(!deepEqual(a[k], b[k])) return false;
+  }
+  return true;
+}
+function recTimeOf(x){ return Date.parse((x && (x.updatedAt || x.createdAt || x.doneAt)) || '') || 0; }
+function mergeById(baseArr, mineArr){
+  var map = {}, order = [];
+  (baseArr || []).forEach(function(it){ if(it && it.id){ map[it.id] = it; order.push(it.id); } });
+  (mineArr || []).forEach(function(it){
+    if(!it || !it.id) return;
+    if(!(it.id in map)){ map[it.id] = it; order.push(it.id); return; }
+    if(recTimeOf(it) >= recTimeOf(map[it.id])) map[it.id] = it; /* 같으면 이 기기 우선 */
+  });
+  return order.map(function(id){ return map[id]; });
+}
+function mergeShifts(baseArr, mineArr){
+  var map = {};
+  (baseArr || []).forEach(function(s){ if(s && s.staffId && s.date) map[s.staffId + '|' + s.date] = s; });
+  (mineArr || []).forEach(function(s){ if(s && s.staffId && s.date) map[s.staffId + '|' + s.date] = s; });
+  return Object.keys(map).map(function(k){ return map[k]; });
+}
+/* 클라우드(base) 위에 이 기기(mine)를 합친다. 같은 id는 더 최근 수정본, 같으면 이 기기 우선. */
+function mergeData(base, mine){
+  var out = {};
+  out.version = 1;
+  out.hotelName = mine.hotelName || base.hotelName || '호텔매니저';
+  ['rooms','reservations','staff','inventory','repairs','handovers','settlements'].forEach(function(k){
+    out[k] = mergeById(base[k] || [], mine[k] || []);
+  });
+  out.shifts = mergeShifts(base.shifts || [], mine.shifts || []);
+  return out;
+}
+function parseCloud(v){
+  if(!v || typeof v !== 'object' || !v.data || !isValidData(v.data)) return null;
+  var d;
+  try{ d = normalize(JSON.parse(JSON.stringify(v.data))); }catch(e){ return null; }
+  return { updatedAt: typeof v.updatedAt === 'string' ? v.updatedAt : '', deviceId: typeof v.deviceId === 'string' ? v.deviceId : '', data: d };
+}
+function buildCloudWrapper(){
+  return { app: 'hotelmanager', schema: SYNC_SCHEMA, updatedAt: new Date().toISOString(), deviceId: getDeviceId(), data: state.data };
+}
+
+function initSync(){
+  if(typeof firebase === 'undefined' || !firebase.initializeApp || !firebase.auth || !firebase.database){
+    SYNC.ready = false; refreshSyncStatus(); updateSyncUI(true); return;
+  }
+  try{
+    if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+    syncAuth = firebase.auth();
+    SYNC.ready = true;
+  }catch(e){
+    SYNC.ready = false; SYNC.lastError = (e && e.message) || 'init';
+    refreshSyncStatus(); updateSyncUI(true); return;
+  }
+  try{ syncAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){}); }catch(e){}
+  syncAuth.onAuthStateChanged(function(user){
+    if(user && user.uid === FB_ADMIN_UID){
+      SYNC.user = { uid: user.uid, email: user.email || FB_DEFAULT_EMAIL };
+      SYNC.loginError = '';
+      startSync();
+    } else if(user){
+      SYNC.user = null;
+      try{ syncAuth.signOut().catch(function(){}); }catch(e){}
+      stopSync();
+      toast('이 계정은 호텔매니저 동기화 권한이 없습니다. 관리자 계정으로 로그인해 주세요.', true);
+    } else {
+      stopSync();
+    }
+  });
+  /* 로그인 전(로컬 모드)에는 Realtime Database 연결을 열지 않는다 — 로그인한 뒤 startSync()에서 연다 */
+  refreshSyncStatus();
+  updateSyncUI(true);
+}
+function ensureDbConn(){
+  if(!SYNC.ready || typeof firebase === 'undefined' || !firebase.database) return false;
+  try{
+    if(!syncDb) syncDb = firebase.database();
+    if(!syncConnRef){
+      syncConnRef = syncDb.ref('.info/connected');
+      syncConnRef.on('value', function(snap){
+        SYNC.socket = !!snap.val();
+        if(SYNC.user){ refreshSyncStatus(); updateSyncUI(); if(SYNC.socket && SYNC.dirty && !SYNC.pushing && !SYNC.hold && !SYNC.awaitInitial) pushNow(); }
+      });
+    }
+    return true;
+  }catch(e){ return false; }
+}
+function detachSyncRef(){
+  if(syncRef){ try{ syncRef.off(); }catch(e){} syncRef = null; }
+}
+function startSync(){
+  if(!SYNC.user) return;
+  if(!ensureDbConn()){
+    SYNC.lastError = 'database-unavailable';
+    refreshSyncStatus(); updateSyncUI(true); return;
+  }
+  clearTimeout(SYNC.pushTimer); clearTimeout(SYNC.retryTimer);
+  detachSyncRef();
+  SYNC.hold = false; SYNC.pendingCloud = null; SYNC.dirty = false; SYNC.pushing = false;
+  SYNC.subscribed = false; SYNC.awaitInitial = true; SYNC.lastError = ''; SYNC.loggingIn = false;
+  refreshSyncStatus(); updateSyncUI(true);
+  try{
+    syncRef = syncDb.ref(SYNC_PATH);
+    syncRef.on('value', onCloudValue, onCloudError);
+  }catch(e){
+    SYNC.lastError = (e && e.message) || 'subscribe-error';
+    refreshSyncStatus(); updateSyncUI(true);
+  }
+}
+function stopSync(){
+  clearTimeout(SYNC.pushTimer); clearTimeout(SYNC.retryTimer);
+  detachSyncRef();
+  SYNC.user = null; SYNC.subscribed = false; SYNC.awaitInitial = false; SYNC.hold = false; SYNC.pendingCloud = null;
+  SYNC.dirty = false; SYNC.pushing = false; SYNC.lastError = ''; SYNC.loggingIn = false; SYNC.loginError = ''; SYNC.pendingRemote = null;
+  refreshSyncStatus(); updateSyncUI(true);
+}
+function onCloudError(err){
+  SYNC.lastError = (err && err.message) || 'sync-error';
+  refreshSyncStatus(); updateSyncUI();
+}
+function onCloudValue(snap){
+  var cloud = parseCloud(snap.val());
+  if(SYNC.awaitInitial){
+    SYNC.awaitInitial = false;
+    SYNC.subscribed = true;
+    handleInitialCloud(cloud);
+    return;
+  }
+  if(SYNC.hold){ SYNC.pendingCloud = cloud; updateSyncUI(); return; }
+  if(!cloud){
+    /* 클라우드가 비어 있음 — 로컬 수정이 밀려 있으면 올린다 */
+    if(SYNC.dirty && !SYNC.pushing) pushNow();
+    else { refreshSyncStatus(); updateSyncUI(); }
+    return;
+  }
+  SYNC.lastSyncAt = cloud.updatedAt || SYNC.lastSyncAt;
+  if(sameData(cloud.data, state.data)){ refreshSyncStatus(); updateSyncUI(); return; }
+  if(SYNC.dirty || SYNC.pushing){
+    /* 내 쓰기가 진행 중이면 그 스냅샷 에코를 기다린다. 진짜 다른 기기 변경이면 push가 끝난 뒤 합친다 */
+    if(SYNC.pushing){ SYNC.pendingRemote = cloud; refreshSyncStatus(); updateSyncUI(); return; }
+    /* 내 로컬 수정이 아직 안 올라갔으면 합쳐서 올린다(이 기기 값 우선) */
+    state.data = normalize(mergeData(cloud.data, state.data));
+    saveLocalOnly();
+    refreshAll();
+    clearTimeout(SYNC.pushTimer);
+    pushNow();
+  } else {
+    state.data = cloud.data;
+    saveLocalOnly();
+    refreshAll();
+    toast('다른 기기에서 바뀐 내용을 반영했습니다.');
+  }
+  refreshSyncStatus(); updateSyncUI();
+}
+function sameData(a, b){ return deepEqual(a, b); }
+function handleInitialCloud(cloud){
+  if(!cloud){
+    SYNC.hold = false; SYNC.pendingCloud = null;
+    pushNow('이 기기 데이터를 클라우드에 올렸습니다.');
+    return;
+  }
+  SYNC.lastSyncAt = cloud.updatedAt || '';
+  if(sameData(cloud.data, state.data)){
+    SYNC.hold = false; SYNC.pendingCloud = null;
+    refreshSyncStatus(); updateSyncUI(true);
+    toast('☁️ 클라우드와 연결되었습니다.');
+    return;
+  }
+  /* 처음 로그인한 기기와 클라우드 데이터가 다름 — 사용자가 병합/적용을 고를 때까지 보류 */
+  SYNC.hold = true; SYNC.pendingCloud = cloud;
+  refreshSyncStatus();
+  var ov = $('#syncOverlay');
+  if(ov && !ov.classList.contains('open')) openOverlay('syncOverlay');
+  renderSyncModal(true);
+  updateSyncBadges();
+  toast('클라우드에 다른 데이터가 있습니다. 병합하거나 적용할 방법을 선택해 주세요.');
+}
+function scheduleSyncPush(){
+  if(!SYNC.user || !SYNC.ready || SYNC.hold || SYNC.awaitInitial) return;
+  SYNC.dirty = true;
+  refreshSyncStatus(); updateSyncUI();
+  clearTimeout(SYNC.pushTimer);
+  SYNC.pushTimer = setTimeout(function(){ pushNow(); }, 650);
+}
+function pushNow(doneMsg){
+  if(!SYNC.user || !syncRef || SYNC.hold || SYNC.awaitInitial) return;
+  clearTimeout(SYNC.pushTimer);
+  SYNC.pushing = true; SYNC.dirty = false;
+  refreshSyncStatus(); updateSyncUI();
+  var wrapper = buildCloudWrapper();
+  syncRef.set(wrapper).then(function(){
+    SYNC.pushing = false; SYNC.lastSyncAt = wrapper.updatedAt; SYNC.lastError = '';
+    try{ localStorage.setItem(LS_SYNC_META_KEY, JSON.stringify({ lastSyncAt: wrapper.updatedAt })); }catch(e){}
+    if(SYNC.pendingRemote && SYNC.user && !SYNC.hold){
+      var pr = SYNC.pendingRemote; SYNC.pendingRemote = null;
+      var merged = normalize(mergeData(pr.data, state.data));
+      if(!sameData(merged, state.data)){
+        state.data = merged; saveLocalOnly(); refreshAll();
+        refreshSyncStatus(); updateSyncUI(true);
+        pushNow();
+        return;
+      }
+    }
+    SYNC.pendingRemote = null;
+    refreshSyncStatus(); updateSyncUI(true);
+    if(doneMsg) toast(doneMsg);
+  }, function(err){
+    SYNC.pushing = false; SYNC.dirty = true;
+    SYNC.lastError = (err && err.message) || 'push-error';
+    refreshSyncStatus(); updateSyncUI(true);
+    if(err && err.code === 'PERMISSION_DENIED'){
+      toast('동기화 권한이 없어 클라우드에 저장하지 못했습니다. 관리자 계정으로 다시 로그인해 주세요.', true);
+      return;
+    }
+    clearTimeout(SYNC.retryTimer);
+    SYNC.retryTimer = setTimeout(function(){ if(SYNC.user && SYNC.dirty && !SYNC.hold && !SYNC.awaitInitial) pushNow(); }, 4000);
+  });
+}
+
+/* ---------- 동기화 모달 ---------- */
+function currentSyncPhase(){
+  if(!SYNC.ready) return 'nomodule';
+  if(SYNC.loggingIn) return 'logging';
+  if(SYNC.user && SYNC.hold && SYNC.pendingCloud) return 'conflict';
+  if(SYNC.user) return 'connected';
+  return 'login';
+}
+function countTxt(d){ return '객실 ' + d.rooms.length + ' · 예약 ' + d.reservations.length + ' · 직원 ' + d.staff.length + ' · 재고 ' + d.inventory.length + ' · 정산 ' + d.settlements.length + '일'; }
+function syncLoginHtml(){
+  return '<div class="sync-status-box"><div><div class="sb-t">현재: 로컬 저장만 됨</div><div class="sb-s">이 기기 브라우저(localStorage)에만 저장됩니다.</div></div>' + syncBadgeHtml() + '</div>' +
+    '<p class="sync-info">관리자 이메일로 한 번 로그인하면 이 기기의 호텔매니저 데이터가 <b>Firebase 클라우드와 실시간 양방향 동기화</b>됩니다. 폰에서 바꾸면 PC에, PC에서 바꾸면 폰에 바로 반영됩니다.</p>' +
+    '<form id="syncLoginForm" class="sync-form" novalidate>' +
+      '<div class="field"><label for="syncEmail">이메일</label><input id="syncEmail" type="email" autocomplete="username" inputmode="email" value="' + escAttr(FB_DEFAULT_EMAIL) + '" placeholder="70login75@gmail.com"></div>' +
+      '<div class="field"><label for="syncPassword">비밀번호</label><input id="syncPassword" type="password" autocomplete="current-password" placeholder="관리자 계정 비밀번호"></div>' +
+      '<p class="form-err" id="syncLoginErr" role="alert"' + (SYNC.loginError ? '' : ' hidden') + '>' + esc(SYNC.loginError || '') + '</p>' +
+      '<button type="submit" class="btn btn-accent" id="syncLoginBtn">☁️ 로그인하고 실시간 동기화</button>' +
+    '</form>' +
+    '<p class="hint" style="margin-top:10px">· 로그인 세션은 이 브라우저에 유지되며, 비밀번호는 저장하지 않습니다.<br>· 영수증·정산표 사진은 저장·전송하지 않습니다.<br>· 로그인하지 않아도 모든 기능은 이 기기에 로컬로 그대로 동작합니다.</p>';
+}
+function syncConnectedHtml(){
+  var when = SYNC.lastSyncAt ? fmtDT(SYNC.lastSyncAt) : '아직 없음';
+  return '<div class="sync-status-box"><div><div class="sb-t">☁️ ' + esc(SYNC.user.email) + '</div><div class="sb-s">마지막 동기화: ' + esc(when) + ' · 이 기기 ' + esc(getDeviceId()) + '</div></div>' + syncBadgeHtml() + '</div>' +
+    '<p class="sync-info">이 기기의 변경사항은 잠시 후 자동으로 클라우드에 저장되고, 다른 기기에서 바꾼 내용도 <b>즉시</b> 이 화면에 반영됩니다. 지금 상태: <b>' + syncStatusLabel() + '</b></p>' +
+    (SYNC.lastError ? '<p class="form-err" role="alert">' + esc(SYNC.lastError) + '</p>' : '') +
+    '<div class="sync-choice">' +
+      '<button type="button" class="btn btn-accent" data-sync-action="push">이 기기 데이터를 지금 클라우드에 저장<small>자동 저장을 기다리지 않고 바로 올립니다</small></button>' +
+      '<button type="button" class="btn btn-ghost" data-sync-action="logout">로그아웃<small>이 기기에서는 계속 로컬로 저장됩니다</small></button>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:10px">· 경로: /hotelmanager/v1/state (관리자 계정만 읽고 쓰기)<br>· 영수증·정산표 사진은 동기화하지 않습니다.</p>';
+}
+function syncConflictHtml(){
+  var c = SYNC.pendingCloud; if(!c) return '';
+  var cu = c.updatedAt ? fmtDT(c.updatedAt) : '시각 정보 없음';
+  return '<div class="sync-conflict"><h4>☁️ 클라우드에 다른 데이터가 있습니다</h4><p>이 기기와 클라우드(Firebase)의 데이터가 서로 다릅니다. 어떻게 맞출지 골라 주세요. 고르기 전까지 클라우드 자동 저장을 잠시 멈춥니다.</p>' +
+    '<div class="sync-cmp"><div><b>이 기기 (로컬)</b><span>' + esc(countTxt(state.data)) + '</span></div><div><b>클라우드 (Firebase)</b><span>' + esc(countTxt(c.data)) + '<br>마지막 변경: ' + esc(cu) + '</span></div></div></div>' +
+    '<div class="sync-choice">' +
+      '<button type="button" class="btn btn-accent" data-sync-choice="merge">🔀 병합<small>양쪽 항목을 합칩니다. 같은 항목은 더 최근 수정본, 같으면 이 기기 값이 우선합니다. (다른 쪽에 남아 있는 삭제 항목은 되살아날 수 있음)</small></button>' +
+      '<button type="button" class="btn btn-ghost" data-sync-choice="cloud">☁️ 클라우드 데이터를 이 기기에 적용<small>이 기기의 데이터를 클라우드 내용으로 바꿉니다</small></button>' +
+      '<button type="button" class="btn btn-danger-outline" data-sync-choice="local">📱 이 기기 데이터로 클라우드 덮어쓰기<small>클라우드 내용을 이 기기 데이터로 바꿉니다</small></button>' +
+    '</div>';
+}
+function renderSyncModal(force){
+  var body = $('#syncBody'); if(!body) return;
+  var ph = currentSyncPhase();
+  if(!force && ph === SYNC.uiPhase && ph !== 'connected') return;
+  SYNC.uiPhase = ph;
+  var h;
+  if(ph === 'nomodule') h = '<div class="sync-status-box"><div><div class="sb-t">동기화 모듈을 불러오지 못했습니다</div><div class="sb-s">인터넷 연결 후 앱을 새로고침해 주세요. 지금도 이 기기에는 로컬로 안전하게 저장됩니다.</div></div>' + syncBadgeHtml() + '</div>';
+  else if(ph === 'logging') h = '<div class="sync-status-box"><div><div class="sb-t">☁️ 로그인하는 중…</div><div class="sb-s">잠시만 기다려 주세요.</div></div>' + syncBadgeHtml() + '</div>';
+  else if(ph === 'conflict') h = syncConflictHtml();
+  else if(ph === 'connected') h = syncConnectedHtml();
+  else h = syncLoginHtml();
+  body.innerHTML = h;
+}
+function openSyncModal(){
+  SYNC.uiPhase = '';
+  SYNC.loginError = '';
+  renderSyncModal(true);
+  openOverlay('syncOverlay');
+  setTimeout(function(){ var f = $('#syncEmail'); if(f && !SYNC.user){ try{ f.focus({ preventScroll: true }); }catch(e){} } }, 80);
+}
+function syncAuthErrMsg(err){
+  var code = (err && err.code) || '';
+  if(code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || code === 'auth/invalid-email' || code === 'auth/invalid-login-credentials' || code === 'auth/missing-password') return '이메일 또는 비밀번호가 맞지 않습니다.';
+  if(code === 'auth/too-many-requests') return '로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+  if(code === 'auth/network-request-failed') return '인터넷 연결을 확인해 주세요.';
+  if(code === 'auth/user-disabled') return '사용할 수 없는 계정입니다.';
+  return '로그인하지 못했습니다: ' + ((err && err.message) || '오류');
+}
+function onSyncLoginSubmit(e){
+  e.preventDefault();
+  if(!SYNC.ready || !syncAuth) return;
+  var emailEl = $('#syncEmail'), pwEl = $('#syncPassword');
+  var email = emailEl ? emailEl.value.trim() : '';
+  var pw = pwEl ? pwEl.value : '';
+  if(!email){ SYNC.loginError = '이메일을 입력해 주세요.'; renderSyncModal(true); return; }
+  if(!pw){ SYNC.loginError = '비밀번호를 입력해 주세요.'; renderSyncModal(true); return; }
+  SYNC.loginError = '';
+  SYNC.loggingIn = true;
+  refreshSyncStatus(); updateSyncUI(true);
+  syncAuth.signInWithEmailAndPassword(email, pw).then(function(){
+    SYNC.loggingIn = false;
+    if(pwEl) pwEl.value = '';
+    /* 성공 시 onAuthStateChanged가 startSync()를 호출한다 */
+  }, function(err){
+    SYNC.loggingIn = false;
+    SYNC.loginError = syncAuthErrMsg(err);
+    renderSyncModal(true); updateSyncUI(true);
+  });
+}
+function doSyncLogout(){
+  if(syncAuth){ try{ syncAuth.signOut().catch(function(){}); }catch(e){} }
+  stopSync();
+  toast('동기화에서 로그아웃했습니다. 이 기기에는 계속 로컬로 저장됩니다.');
+  renderSyncModal(true);
+}
+function applySyncChoice(kind){
+  var c = SYNC.pendingCloud;
+  if(!c || !SYNC.user) return;
+  if(kind === 'cloud'){
+    state.data = normalize(JSON.parse(JSON.stringify(c.data)));
+    saveLocalOnly();
+    SYNC.hold = false; SYNC.pendingCloud = null;
+    SYNC.lastSyncAt = c.updatedAt || SYNC.lastSyncAt;
+    refreshAll(); refreshSyncStatus(); updateSyncUI(true);
+    toast('클라우드 데이터를 이 기기에 적용했습니다.');
+  } else if(kind === 'merge'){
+    state.data = normalize(mergeData(c.data, state.data));
+    SYNC.hold = false; SYNC.pendingCloud = null;
+    saveLocalOnly();
+    refreshAll();
+    pushNow('두 기기 데이터를 병합해 클라우드에 저장했습니다.');
+  } else if(kind === 'local'){
+    SYNC.hold = false; SYNC.pendingCloud = null;
+    saveLocalOnly();
+    pushNow('이 기기 데이터로 클라우드를 덮어썼습니다.');
+  } else { return; }
+  renderSyncModal(true);
+}
+function onSyncBodyClick(e){
+  var ch = e.target.closest('[data-sync-choice]');
+  if(ch){ applySyncChoice(ch.getAttribute('data-sync-choice')); return; }
+  var ac = e.target.closest('[data-sync-action]');
+  if(ac){
+    var a = ac.getAttribute('data-sync-action');
+    if(a === 'push'){ if(SYNC.user && !SYNC.hold) pushNow('이 기기 데이터를 클라우드에 저장했습니다.'); }
+    else if(a === 'logout'){ doSyncLogout(); }
+  }
 }
 
 /* ============================================================
@@ -3293,7 +3845,19 @@ function wireEvents(){
   $('#view').addEventListener('click', onViewClick);
   $('#view').addEventListener('submit', onViewSubmit);
   $('#adminBtn').addEventListener('click', openAdmin);
-  ['resOverlay','staffOverlay','itemOverlay','repairOverlay','settleOverlay','ocrOverlay','pickerOverlay','adminOverlay'].forEach(function(id){
+  $('#syncBtn').addEventListener('click', openSyncModal);
+  $('#syncBody').addEventListener('click', onSyncBodyClick);
+  $('#syncBody').addEventListener('submit', onSyncLoginSubmit);
+  window.addEventListener('online', function(){
+    if(!SYNC.user) return;
+    refreshSyncStatus(); updateSyncUI(true);
+    if(SYNC.dirty && !SYNC.pushing && !SYNC.hold && !SYNC.awaitInitial) pushNow();
+  });
+  window.addEventListener('offline', function(){
+    SYNC.socket = false;
+    if(SYNC.user){ refreshSyncStatus(); updateSyncUI(); }
+  });
+  ['resOverlay','staffOverlay','itemOverlay','repairOverlay','settleOverlay','ocrOverlay','pickerOverlay','adminOverlay','syncOverlay'].forEach(function(id){
     var el = document.getElementById(id); if(!el) return;
     el.addEventListener('click', function(e){ if(e.target === el) closeOverlay(id); });
   });
@@ -3344,6 +3908,7 @@ function init(){
   initNav();
   wireEvents();
   render();
+  initSync();
   if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
     window.addEventListener('load', function(){
       try{ navigator.serviceWorker.register('./sw.js').catch(function(){}); }catch(e){}
