@@ -1,4 +1,4 @@
-const CACHE = "hotelmanager-v0.2";
+const CACHE = "hotelmanager-v0.2.1";
 const SHELL = [
   "./",
   "./index.html",
